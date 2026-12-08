@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agropecuario - Portal Corporativo BBVA</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* ==========================================================================
+       VARIABLES OFICIALES DEL MANUAL DE MARCA BBVA (IDÉNTICAS A INDEX.HTML)
+       ========================================================================== */
+    .ct-master-wrap {
+      --bbva-sand: #F7F8F8;
+      --bbva-serene: #85C8FF;
+      --bbva-electric: #001391;
+      --bbva-midnight: #070E46;
+      --bbva-white: #FFFFFF;
+
+      --bbva-gray-100: #E2E5E9;
+      --bbva-gray-200: #C8CDD4;
+      --bbva-gray-300: #B0B7C0;
+      --bbva-gray-600: #4A5262;
+
+      --bbva-accent-yellow: #FFE761;
+      --bbva-accent-aqua: #8CE8EA;
+      --ct-teal-box: #007A87;
+
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--bbva-midnight);
+      background-color: var(--bbva-white);
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #FFFFFF;
+    }
+
+    .ct-master-wrap *, 
+    .ct-master-wrap *::before, 
+    .ct-master-wrap *::after {
+      box-sizing: border-box;
+    }
+
+    .ct-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ==========================================================================
+       TIPOGRAFÍA BBVA (GEORGIA + ARIAL)
+       ========================================================================== */
+    .ct-serif {
+      font-family: Georgia, 'Times New Roman', Times, serif;
+      font-weight: 700;
+      line-height: 1.08;
+      color: var(--bbva-electric);
+    }
+
+    .ct-serif-large {
+      font-family: Georgia, 'Times New Roman', Times, serif;
+      font-weight: 700;
+      line-height: 0.96;
+    }
+
+    .ct-hl-cyan {
+      color: var(--ct-teal-box);
+      font-weight: 700;
+    }
+
+    .ct-hl-blue {
+      color: var(--bbva-electric);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       BOTONES PÍLDORA COMPACTOS CON EFECTO SHINE
+       ========================================================================== */
+    .ct-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: auto;
+      padding: 10px 24px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 50px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, background-color 0.28s ease;
+      z-index: 1;
+    }
+
+    .ct-btn-royal {
+      background-color: var(--bbva-electric);
+      color: var(--bbva-sand);
+      border: 1px solid var(--bbva-electric);
+      box-shadow: 0 4px 12px rgba(0, 19, 145, 0.22);
+    }
+
+    .ct-btn-royal:hover {
+      background-color: var(--bbva-midnight);
+      color: var(--bbva-white);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(7, 14, 70, 0.34);
+    }
+
+    .ct-btn-glow-special {
+      background: linear-gradient(135deg, var(--bbva-electric) 0%, var(--bbva-midnight) 100%);
+      color: var(--bbva-sand) !important;
+      border: 2px solid var(--bbva-accent-aqua);
+      box-shadow: 0 0 16px rgba(140, 232, 234, 0.65), 0 4px 12px rgba(0, 19, 145, 0.3);
+      animation: ct-glow-pulse 2.4s infinite ease-in-out;
+    }
+
+    .ct-btn-glow-special i {
+      color: var(--bbva-accent-yellow);
+    }
+
+    .ct-btn-glow-special:hover {
+      transform: translateY(-2px) scale(1.02);
+      border-color: var(--bbva-accent-yellow);
+    }
+
+    @keyframes ct-glow-pulse {
+      0%, 100% { box-shadow: 0 0 12px rgba(140, 232, 234, 0.5), 0 4px 12px rgba(0, 19, 145, 0.28); }
+      50% { box-shadow: 0 0 24px rgba(133, 200, 255, 0.9), 0 6px 18px rgba(0, 19, 145, 0.45); }
+    }
+
+    .ct-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+      transform: skewX(-25deg);
+      z-index: 2;
+    }
+
+    .ct-btn:hover::before {
+      animation: ct-shine-hover 0.75s ease-in-out;
+    }
+
+    .ct-btn-glow-special::before {
+      animation: ct-shine-loop 3.2s infinite;
+    }
+
+    @keyframes ct-shine-hover {
+      0% { left: -130%; }
+      100% { left: 160%; }
+    }
+
+    @keyframes ct-shine-loop {
+      0%, 65% { left: -130%; }
+      90%, 100% { left: 160%; }
+    }
+
+    /* ==========================================================================
+       HERO BANNER Y BARRA SUPERIOR STICKY
+       ========================================================================== */
+    .ct-hero-banner {
+      position: relative;
+      height: 310px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background-color: var(--bbva-midnight);
+      background-image: 
+        linear-gradient(180deg, rgba(7, 14, 70, 0.58) 0%, rgba(0, 19, 145, 0.52) 100%),
+        url('landmark-bbva-hero.jpg');
+      background-size: cover;
+      background-position: center;
+      border-bottom: 4px solid var(--bbva-serene);
+    }
+
+    .ct-hero-title {
+      position: relative;
+      z-index: 2;
+      color: var(--bbva-sand);
+      font-size: clamp(2.8rem, 6vw, 78px);
+      margin: 0;
+      text-shadow: 0 3px 14px rgba(7, 14, 70, 0.45);
+    }
+
+    .ct-top-pillbar {
+      background: rgba(247, 248, 248, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--bbva-gray-100);
+      padding: 15px 0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .ct-top-pillbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .ct-top-pillbar .ct-btn {
+      padding: 9px 22px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* ==========================================================================
+       SISTEMA DE VIDEOS 100% TRANSPARENTES SOBRE FONDO BLANCO PURO
+       (agro1.mp4, agro2.mp4 y agro3.mp4 sin cuadros ni bordes grises)
+       ========================================================================== */
+    .ct-section-white {
+      padding: 58px 0;
+      background-color: var(--bbva-white);
+      scroll-margin-top: 68px;
+    }
+
+    .ct-section-white-sep {
+      padding: 60px 0;
+      background-color: var(--bbva-white);
+      border-top: 1px solid var(--bbva-gray-100);
+      scroll-margin-top: 68px;
+    }
+
+    .ct-section-sand-band {
+      padding: 46px 0 52px;
+      background-color: var(--bbva-sand);
+      border-top: 1px solid var(--bbva-gray-100);
+      border-bottom: 1px solid var(--bbva-gray-100);
+    }
+
+    .ct-transparent-video-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: var(--bbva-white);
+      padding: 0;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .ct-transparent-video {
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      display: block;
+      border: none;
+      outline: none;
+      box-shadow: none;
+      background-color: var(--bbva-white);
+      mix-blend-mode: multiply;
+      filter: brightness(1.11) contrast(1.09) saturate(1.05);
+      -webkit-mask-image: radial-gradient(ellipse 80% 78% at 50% 50%, #000 58%, transparent 96%);
+      mask-image: radial-gradient(ellipse 80% 78% at 50% 50%, #000 58%, transparent 96%);
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       BLOQUE 1: AGRICULTURA SOSTENIBLE (IZQ) + VIDEO agro1.mp4 (DER)
+       ========================================================================== */
+    .ct-split-right-video {
+      display: grid;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .ct-split-left-video {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 46px;
+      align-items: center;
+    }
+
+    .ct-kicker-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(0, 122, 135, 0.1);
+      color: var(--ct-teal-box);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 5px 14px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+    }
+
+    .ct-block-title {
+      font-size: 2.2rem;
+      margin: 0 0 12px;
+    }
+
+    .ct-block-desc {
+      font-size: 0.97rem;
+      color: var(--bbva-midnight);
+      line-height: 1.65;
+      margin: 0 0 20px;
+      text-align: justify;
+    }
+
+    /* Visor limpio para 1.pdf */
+    .ct-doc-viewer-card {
+      background: var(--bbva-sand);
+      border: 1px solid var(--bbva-gray-200);
+      border-bottom: 4px solid var(--bbva-serene);
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: 0 10px 26px rgba(7, 14, 70, 0.06);
+    }
+
+    .ct-doc-frame-wrap {
+      width: 100%;
+      height: 255px;
+      border-radius: 9px;
+      overflow: hidden;
+      background: var(--bbva-midnight);
+    }
+
+    .ct-doc-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: var(--bbva-white);
+    }
+
+    .ct-doc-viewer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 6px 2px;
+      font-size: 0.83rem;
+    }
+
+    .ct-doc-viewer-footer span {
+      color: var(--bbva-gray-600);
+      font-weight: 700;
+    }
+
+    .ct-doc-fullscreen-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--bbva-electric);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .ct-doc-fullscreen-link:hover {
+      color: var(--ct-teal-box);
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       BLOQUE 2A: VIDEO agro2.mp4 (IZQ) + SUPER-CARDS PROTAGONISTAS (DER)
+       ========================================================================== */
+    .ct-super-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .ct-finance-super-card {
+      position: relative;
+      background: linear-gradient(135deg, var(--bbva-midnight) 0%, var(--bbva-electric) 100%);
+      color: var(--bbva-sand);
+      border-radius: 16px;
+      padding: 26px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      text-decoration: none;
+      border: 2px solid var(--bbva-serene);
+      box-shadow: 0 0 22px rgba(133, 200, 255, 0.38), 0 14px 32px rgba(7, 14, 70, 0.28);
+      overflow: hidden;
+      animation: ct-super-card-glow 3s infinite alternate ease-in-out;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+      z-index: 1;
+    }
+
+    .ct-finance-gem-card {
+      background: linear-gradient(135deg, #070E46 0%, #001391 55%, #0c4a6e 100%);
+      border-color: var(--bbva-accent-aqua);
+    }
+
+    .ct-finance-super-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -140%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(247, 248, 248, 0.24),
+        rgba(140, 232, 234, 0.38),
+        transparent
+      );
+      transform: skewX(-25deg);
+      animation: ct-card-shine-sweep 3.8s infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    @keyframes ct-card-shine-sweep {
+      0%, 60% { left: -140%; }
+      90%, 100% { left: 160%; }
+    }
+
+    @keyframes ct-super-card-glow {
+      0% {
+        box-shadow: 0 0 15px rgba(133, 200, 255, 0.35), 0 12px 28px rgba(7, 14, 70, 0.25);
+        border-color: var(--bbva-serene);
+      }
+      100% {
+        box-shadow: 0 0 30px rgba(140, 232, 234, 0.75), 0 18px 38px rgba(0, 19, 145, 0.45);
+        border-color: var(--bbva-accent-yellow);
+      }
+    }
+
+    .ct-finance-super-card:hover {
+      transform: translateY(-6px) scale(1.01);
+      border-color: var(--bbva-accent-yellow);
+      box-shadow: 0 0 40px rgba(255, 231, 97, 0.85), 0 20px 44px rgba(7, 14, 70, 0.48);
+      color: var(--bbva-sand);
+    }
+
+    .ct-super-info {
+      z-index: 3;
+    }
+
+    .ct-finance-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bbva-accent-yellow);
+      color: var(--bbva-midnight);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-bottom: 8px;
+    }
+
+    .ct-finance-badge.ct-badge-aqua {
+      background: linear-gradient(90deg, var(--bbva-accent-aqua) 0%, var(--bbva-accent-yellow) 100%);
+    }
+
+    .ct-super-info h3 {
+      font-family: Georgia, serif;
+      font-size: 1.52rem;
+      line-height: 1.1;
+      margin: 0 0 6px;
+      color: var(--bbva-sand);
+    }
+
+    .ct-super-info p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--bbva-serene);
+      line-height: 1.45;
+    }
+
+    .ct-finance-super-card img {
+      width: 98px;
+      height: 98px;
+      object-fit: contain;
+      flex-shrink: 0;
+      z-index: 3;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.42));
+      animation: ct-float-icon 3.2s ease-in-out infinite;
+      transition: transform 0.35s ease;
+    }
+
+    .ct-diamond-glow-img {
+      filter: drop-shadow(0 0 16px rgba(140, 232, 234, 0.8)) drop-shadow(0 0 28px rgba(255, 231, 97, 0.45)) !important;
+    }
+
+    @keyframes ct-float-icon {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .ct-finance-super-card:hover img {
+      transform: scale(1.1) rotate(-4deg);
+    }
+
+    /* ==========================================================================
+       BLOQUE 2B: BANDA LIMPIA DE NORMATIVIDAD + FORMATOS DESPLEGABLES (CERO SATURACIÓN)
+       ========================================================================== */
+    .ct-normative-trio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-bottom: 24px;
+    }
+
+    .ct-direct-card {
+      background: var(--bbva-white);
+      border: 1px solid var(--bbva-gray-100);
+      border-bottom: 4px solid var(--bbva-serene);
+      border-radius: 14px;
+      padding: 24px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      text-decoration: none;
+      color: var(--bbva-midnight);
+      box-shadow: 0 6px 16px rgba(7, 14, 70, 0.04);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .ct-direct-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--bbva-electric);
+      box-shadow: 0 16px 32px rgba(0, 19, 145, 0.14);
+    }
+
+    .ct-direct-card img {
+      width: 90px;
+      height: 90px;
+      object-fit: contain;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 6px 14px rgba(7, 14, 70, 0.12));
+      transition: transform 0.32s ease;
+    }
+
+    .ct-direct-card:hover img {
+      transform: scale(1.08) translateY(-2px);
+    }
+
+    .ct-direct-card h4 {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.25;
+      color: var(--bbva-electric);
+      font-weight: 700;
+    }
+
+    /* 2 Botones Desplegables Limpios para ocultar los 4 formatos operativos hasta hacer clic */
+    .ct-drawers-triggers-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .ct-drawer-toggle-card {
+      width: 100%;
+      background: var(--bbva-white);
+      border: 1.5px solid var(--bbva-serene);
+      border-left: 6px solid var(--bbva-electric);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      box-shadow: 0 6px 16px rgba(7, 14, 70, 0.04);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .ct-drawer-toggle-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--bbva-electric);
+      box-shadow: 0 12px 24px rgba(0, 19, 145, 0.11);
+    }
+
+    .ct-drawer-toggle-card.is-open {
+      background: var(--bbva-electric);
+      border-color: var(--bbva-electric);
+      color: var(--bbva-white);
+    }
+
+    .ct-drawer-toggle-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ct-drawer-toggle-left img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .ct-drawer-toggle-title {
+      display: block;
+      font-family: Georgia, serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--bbva-electric);
+    }
+
+    .ct-drawer-toggle-sub {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--bbva-gray-600);
+      margin-top: 2px;
+    }
+
+    .ct-drawer-toggle-card.is-open .ct-drawer-toggle-title {
+      color: var(--bbva-white);
+    }
+
+    .ct-drawer-toggle-card.is-open .ct-drawer-toggle-sub {
+      color: var(--bbva-serene);
+    }
+
+    .ct-drawer-chevron {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--bbva-sand);
+      color: var(--bbva-electric);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+      transition: transform 0.3s ease, background-color 0.25s ease;
+    }
+
+    .ct-drawer-toggle-card.is-open .ct-drawer-chevron {
+      transform: rotate(180deg);
+      background: var(--bbva-accent-yellow);
+      color: var(--bbva-midnight);
+    }
+
+    .ct-formats-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.35s ease, opacity 0.28s ease, margin-top 0.28s ease;
+      margin-top: 0;
+    }
+
+    .ct-formats-collapse.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 16px;
+    }
+
+    .ct-formats-collapse-inner {
+      overflow: hidden;
+    }
+
+    .ct-formats-duo-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      background: var(--bbva-white);
+      border: 1px solid var(--bbva-serene);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .ct-format-pill-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      background: var(--bbva-sand);
+      border: 1px solid var(--bbva-gray-100);
+      border-left: 4px solid var(--bbva-electric);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--bbva-midnight);
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+    }
+
+    .ct-format-pill-row:hover {
+      transform: translateY(-2px);
+      background: #EEF5FF;
+      border-color: var(--bbva-serene);
+      border-left-color: var(--bbva-electric);
+      color: var(--bbva-electric);
+    }
+
+    .ct-format-pill-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ct-format-pill-left i {
+      color: var(--bbva-electric);
+      font-size: 1.05rem;
+    }
+
+    /* ==========================================================================
+       BLOQUE 3: LIGAS DE INTERÉS COMPACTAS (IZQ) + VIDEO agro3.mp4 (DER)
+       ========================================================================== */
+    .ct-directory-compact-card {
+      background: var(--bbva-sand);
+      border: 1px solid var(--bbva-gray-200);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(7, 14, 70, 0.05);
+    }
+
+    .ct-filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .ct-tab-btn {
+      background: var(--bbva-white);
+      color: var(--bbva-midnight);
+      border: 1px solid var(--bbva-gray-200);
+      padding: 7px 14px;
+      border-radius: 50px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .ct-tab-btn:hover {
+      border-color: var(--bbva-serene);
+      color: var(--bbva-electric);
+    }
+
+    .ct-tab-btn.active {
+      background: var(--bbva-electric);
+      color: var(--bbva-white);
+      border-color: var(--bbva-electric);
+    }
+
+    .ct-search-box {
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .ct-search-box i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--bbva-gray-600);
+      font-size: 0.85rem;
+      pointer-events: none;
+    }
+
+    .ct-search-input {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      border-radius: 50px;
+      border: 1px solid var(--bbva-gray-200);
+      background: var(--bbva-white);
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: var(--bbva-midnight);
+      outline: none;
+    }
+
+    .ct-search-input:focus {
+      border-color: var(--bbva-electric);
+      box-shadow: 0 0 0 3px rgba(133, 200, 255, 0.3);
+    }
+
+    .ct-links-compact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      max-height: 310px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .ct-link-chip {
+      background: var(--bbva-white);
+      border: 1px solid var(--bbva-gray-100);
+      border-radius: 10px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--bbva-midnight);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .ct-link-chip[hidden] {
+      display: none !important;
+    }
+
+    .ct-link-chip:hover {
+      transform: translateY(-2px);
+      border-color: var(--bbva-electric);
+      box-shadow: 0 6px 16px rgba(0, 19, 145, 0.08);
+    }
+
+    .ct-link-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--bbva-midnight);
+      line-height: 1.28;
+    }
+
+    .ct-link-chip:hover .ct-link-title {
+      color: var(--bbva-electric);
+    }
+
+    .ct-link-ext-icon {
+      color: var(--bbva-gray-300);
+      font-size: 0.76rem;
+      flex-shrink: 0;
+    }
+
+    .ct-link-chip:hover .ct-link-ext-icon {
+      color: var(--bbva-electric);
+    }
+
+    .ct-empty-search {
+      display: none;
+      text-align: center;
+      padding: 18px 12px;
+      color: var(--bbva-gray-600);
+      font-size: 0.88rem;
+    }
+
+    /* ==========================================================================
+       SCROLL REVEAL Y RESPONSIVE DESIGN
+       ========================================================================== */
+    .ct-reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .ct-reveal.ct-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .ct-split-right-video,
+      .ct-split-left-video,
+      .ct-normative-trio-grid,
+      .ct-drawers-triggers-row,
+      .ct-formats-duo-links {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .ct-links-compact-grid {
+        grid-template-columns: 1fr;
+      }
+      .ct-finance-super-card {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="ct-master-wrap">
+
+  <!-- ================= HERO BANNER ================= -->
+  <header class="ct-hero-banner">
+    <h1 class="ct-hero-title ct-serif-large">Agropecuario</h1>
+  </header>
+
+  <!-- ================= BARRA SUPERIOR ================= -->
+  <nav class="ct-top-pillbar">
+    <div class="ct-container ct-top-pillbar-inner">
+      <a href="#agricultura-sostenible" class="ct-btn ct-btn-royal">
+        <i class="fa-solid fa-seedling"></i> Agricultura Sostenible
+      </a>
+      <a href="#herramientas-agro" class="ct-btn ct-btn-glow-special">
+        <i class="fa-solid fa-briefcase"></i> Herramientas
+      </a>
+      <a href="#ligas-interes" class="ct-btn ct-btn-royal">
+        <i class="fa-solid fa-globe"></i> Ligas de Interés
+      </a>
+    </div>
+  </nav>
+
+  <!-- ==========================================================================
+       BLOQUE 1: AGRICULTURA SOSTENIBLE (IZQ) + VIDEO agro1.mp4 TRANSPARENTE (DER)
+       ========================================================================== -->
+  <section class="ct-section-white" id="agricultura-sostenible">
+    <div class="ct-container">
+      <div class="ct-split-right-video ct-reveal">
+
+        <!-- Izquierda: Estándar BBVA Sostenible (1.pdf) -->
+        <div>
+          <span class="ct-kicker-tag"><i class="fa-solid fa-leaf"></i> Estándar BBVA</span>
+          <h2 class="ct-block-title ct-serif">Agricultura Sostenible</h2>
+          <p class="ct-block-desc">
+            Soluciones de <span class="ct-hl-cyan">financiación sostenible</span> diseñadas para impulsar proyectos agropecuarios con eficiencia hídrica, productividad responsable y resiliencia ambiental.
+          </p>
+
+          <div class="ct-doc-viewer-card">
+            <div class="ct-doc-frame-wrap">
+              <iframe src="1.pdf#view=FitH" title="Estándar BBVA - Agricultura Sostenible" loading="lazy"></iframe>
+            </div>
+            <div class="ct-doc-viewer-footer">
+              <span><i class="fa-regular fa-file-pdf"></i> Estándar BBVA — Agricultura Sostenible</span>
+              <a href="1.pdf" target="_blank" rel="noopener" class="ct-doc-fullscreen-link">
+                Pantalla completa <i class="fa-solid fa-up-right-from-square"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Derecha: Video 1 (agro1.mp4) -->
+        <div class="ct-transparent-video-wrap">
+          <video class="ct-transparent-video" autoplay loop muted playsinline>
+            <source src="agro1.mp4" type="video/mp4">
+          </video>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       BLOQUE 2A: VIDEO agro2.mp4 TRANSPARENTE (IZQ) + 2 HERRAMIENTAS CLAVE (DER)
+       ========================================================================== -->
+  <section class="ct-section-white-sep" id="herramientas-agro">
+    <div class="ct-container">
+      <div class="ct-split-left-video ct-reveal">
+
+        <!-- Izquierda: Video 2 (agro2.mp4) -->
+        <div class="ct-transparent-video-wrap">
+          <video class="ct-transparent-video" autoplay loop muted playsinline>
+            <source src="agro2.mp4" type="video/mp4">
+          </video>
+        </div>
+
+        <!-- Derecha: Las 2 Herramientas Protagonistas -->
+        <div>
+          <h2 class="ct-block-title ct-serif" style="margin-bottom: 18px;">Herramientas Principales</h2>
+
+          <div class="ct-super-stack">
+            <!-- Primera presentación Google Slides conectada a Precio FIRA -->
+            <a href="https://docs.google.com/presentation/d/1QiLbRBIwT-52LBW6WalQSIBrmb-mzOgMfp4Rr2fX_ME/present?slide=id.p12" target="_blank" rel="noopener" class="ct-finance-super-card">
+              <div class="ct-super-info">
+                <span class="ct-finance-badge"><i class="fa-solid fa-star"></i> Fondeo y Tasas</span>
+                <h3>Precio FIRA</h3>
+                <p>Condiciones vigentes, esquemas de fondeo y tasas aplicables con recursos FIRA.</p>
+              </div>
+              <img src="https://assets.bbvaexperience.com/spherica/visual/microillustrations/dollar-large-glass.png" alt="Precio FIRA">
+            </a>
+
+            <!-- Cuadros comercialización histórico -->
+            <a href="Cuadros comercializacion historico sector agropecuario.xlsx" target="_blank" rel="noopener" class="ct-finance-super-card ct-finance-gem-card">
+              <div class="ct-super-info">
+                <span class="ct-finance-badge ct-badge-aqua"><i class="fa-solid fa-chart-column"></i> Base Histórica</span>
+                <h3>Cuadros de Comercialización</h3>
+                <p>Referencias históricas de comercialización para análisis del sector agropecuario.</p>
+              </div>
+              <img src="https://assets.bbvaexperience.com/spherica/visual/microillustrations/charts-glass.png" alt="Cuadros de Comercialización" class="ct-diamond-glow-img">
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       BLOQUE 2B: NORMATIVIDAD (3 CARDS) + FORMATOS OPERATIVOS DESPLEGABLES
+       ========================================================================== -->
+  <section class="ct-section-sand-band">
+    <div class="ct-container ct-reveal">
+
+      <!-- 3 Documentos Normativos Limpios -->
+      <div class="ct-normative-trio-grid">
+        <a href="2.pdf" target="_blank" rel="noopener" class="ct-direct-card">
+          <img src="https://assets.bbvaexperience.com/spherica/visual/microillustrations/diploma-glass.png" alt="Manual de Garantías e Inspecciones">
+          <h4>Manual de Garantías e Inspecciones</h4>
+        </a>
+
+        <a href="3.pdf" target="_blank" rel="noopener" class="ct-direct-card">
+          <img src="https://assets.bbvaexperience.com/spherica/visual/microillustrations/list-glass.png" alt="Check List Agro">
+          <h4>Check List Agro</h4>
+        </a>
+
+        <a href="4.pdf" target="_blank" rel="noopener" class="ct-direct-card">
+          <img src="https://assets.bbvaexperience.com/spherica/visual/microillustrations/saving-glass.png" alt="Crédito Prendario">
+          <h4>Crédito Prendario</h4>
+        </a>
+      </div>
+
+      <!-- 2 Botones Desplegables para mantener ocultos los 4 formatos hasta necesitarlos -->
+      <div class="ct-drawers-triggers-row">
+        <button type="button" class="ct-drawer-toggle-card" data-drawer="drawerInspeccion" aria-expanded="false">
+          <div class="ct-drawer-toggle-left">
+            <img src="https://assets.bbvaexperience.com/spherica/visual/microillustrations/industry-glass.png" alt="Formatos de Inspección">
+            <div>
+              <span class="ct-drawer-toggle-title">Formatos de Inspección</span>
+              <span class="ct-drawer-toggle-sub">Agro Primario e Interno No Primarias</span>
+            </div>
+          </div>
+          <span class="ct-drawer-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+        </button>
+
+        <button type="button" class="ct-drawer-toggle-card" data-drawer="drawerBuro" aria-expanded="false">
+          <div class="ct-drawer-toggle-left">
+            <img src="https://assets.bbvaexperience.com/spherica/visual/microillustrations/official-document-glass.png" alt="Formatos Consulta Buró FIRA">
+            <div>
+              <span class="ct-drawer-toggle-title">Formatos Consulta Buró FIRA</span>
+              <span class="ct-drawer-toggle-sub">Personas Morales (PM) y PFAE</span>
+            </div>
+          </div>
+          <span class="ct-drawer-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+        </button>
+      </div>
+
+      <!-- Cajón 1: Formatos de Inspección -->
+      <div class="ct-formats-collapse" id="drawerInspeccion">
+        <div class="ct-formats-collapse-inner">
+          <div class="ct-formats-duo-links">
+            <a href="#" target="_blank" rel="noopener" class="ct-format-pill-row">
+              <span class="ct-format-pill-left"><i class="fa-solid fa-table"></i> Formato Inspección Agro Primario</span>
+              <i class="fa-solid fa-up-right-from-square"></i>
+            </a>
+            <a href="#" target="_blank" rel="noopener" class="ct-format-pill-row">
+              <span class="ct-format-pill-left"><i class="fa-solid fa-table"></i> Formato Insp. Interno No Primarias</span>
+              <i class="fa-solid fa-up-right-from-square"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cajón 2: Formatos Consulta Buró FIRA -->
+      <div class="ct-formats-collapse" id="drawerBuro">
+        <div class="ct-formats-collapse-inner">
+          <div class="ct-formats-duo-links">
+            <a href="5.pdf" target="_blank" rel="noopener" class="ct-format-pill-row">
+              <span class="ct-format-pill-left"><i class="fa-regular fa-file-pdf"></i> Formato Consulta Buró PM</span>
+              <i class="fa-solid fa-up-right-from-square"></i>
+            </a>
+            <a href="6.pdf" target="_blank" rel="noopener" class="ct-format-pill-row">
+              <span class="ct-format-pill-left"><i class="fa-regular fa-file-pdf"></i> Formato Consulta Buró PFAE</span>
+              <i class="fa-solid fa-up-right-from-square"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       BLOQUE 3: LIGAS DE INTERÉS COMPACTAS (IZQ) + VIDEO agro3.mp4 TRANSPARENTE (DER)
+       ========================================================================== -->
+  <section class="ct-section-white" id="ligas-interes">
+    <div class="ct-container">
+      <div class="ct-split-right-video ct-reveal">
+
+        <!-- Izquierda: Buscador compacto y pestañas (muestra solo una categoría a la vez) -->
+        <div>
+          <h2 class="ct-block-title ct-serif">Ligas de Interés</h2>
+          <p class="ct-block-desc" style="margin-bottom: 16px;">
+            Explora fuentes oficiales, estadísticas agroalimentarias y reportes sectoriales filtrados por categoría.
+          </p>
+
+          <div class="ct-directory-compact-card">
+            <div class="ct-filter-tabs" role="tablist">
+              <button type="button" class="ct-tab-btn active" data-filter="bbva-banca">BBVA y Banca</button>
+              <button type="button" class="ct-tab-btn" data-filter="siap-datos">SIAP y Datos</button>
+              <button type="button" class="ct-tab-btn" data-filter="usda">USDA</button>
+              <button type="button" class="ct-tab-btn" data-filter="camaras">Cámaras y Cultivos</button>
+            </div>
+
+            <div class="ct-search-box">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="search" id="agroSearchInput" class="ct-search-input" placeholder="Buscar entre las 19 fuentes (ej. FIRA, Aguacate, SIAP)...">
+            </div>
+
+            <div class="ct-links-compact-grid" id="agroLinksGrid">
+              <!-- BBVA Y BANCA (Visibles al inicio: solo 6 tarjetas limpias) -->
+              <a href="#" target="_blank" rel="noopener" class="ct-link-chip" data-category="bbva-banca">
+                <span class="ct-link-title">Reportes sectoriales BBVA</span>
+                <i class="fa-solid fa-up-right-from-square ct-link-ext-icon"></i>
+              </a>
+              <a href="#" target="_blank" rel="noopener" class="ct-link-chip" data-category="bbva-banca">
+                <span class="ct-link-title">Infografías Agro</span>
+                <i class="fa-solid fa-up-right-from-square ct-link-ext-icon"></i>
+              </a>
+              <a href="#" target="_blank" rel="noopener" class="ct-link-chip" data-category="bbva-banca">
+                <span class="ct-link-title">ATLAS AGRO</span>
+                <i class="fa-solid fa-up-right-from-square ct-link-ext-icon"></i>
+              </a>
+              <a href="https://www.fira.gob.mx" target="_blank" rel="noopener" class="ct-link-chip" data-category="bbva-banca">
+                <span class="ct-link-title">FIRA Oficial</span>
+                <i class="fa-solid fa-up-right-from-square ct-link-ext-icon"></i>
+              </a>
+              <a href="https://www.banxico.org.mx" target="_blank" rel="noopener" class="ct-link-chip" data-category="bbva-banca">
+                <span class="ct-link-title">Banxico — Balanza agropecuaria</span>
+                <i class="fa-solid fa-up-right-from-square ct-link-ext-icon"></i>
+              </a>
+              <a href="https://www.banxico.org.mx" target="_blank" rel="noopener" class="ct-link-chip" data-category="bbva-banca">
+                <span class="ct-link-title">Banxico — Saldos de cartera</span>
+                <i class="fa-solid fa-up-right-from-square ct-link-ext-icon"></i>
+              </a>
+
+              <!-- SIAP Y DATOS -->
+              <a href="https://www.gob.mx/siap" target="_blank" rel="noopener" class="ct-link-chip" data-category="siap-datos" hidden>
+                <span class="ct-link-title">Información del SIAP</span>
+                <i class="fa-solid fa-up-right-from-square ct-link-ext-icon"></i>
+              </a>
+              <a href="https://www.gob.mx/siap" target="_blank" rel="noopener" class="ct-link-chip" data-category="siap-datos" hidden>
+                <span class="ct-link-title">SIAP Panorama Agroalimentario</span>
+                <i class="fa-solid fa-up-right-from-square ct-link-ext-icon"></i>
+              </a>
+              <a href="#" target="_blank" rel="noopener" class="ct-link-chip" data-category="siap-datos" hidden>
+                <span class="ct-link-title">Cosechando números del campo</span>
+                <i class="fa-solid fa-up-right-from-square ct-link-ext-icon"></i>
+              </a>
+              <a href="#" target="_blank" rel="noopener" class="ct-link-chip" data-category="siap-datos" hidden>
+                <span class="ct-link-title">Producción Mundial Ranking</span>
+                <i class="fa-solid fa-up-right-from-square ct-link-ext-icon"></i>
+              </a>
+              <a href="#" target="_blank" rel="noopener" class="ct-link-chip" data-category="siap-datos" hidden>
+                <span class="ct-link-title">Población mundial</span>
+                <i class="fa-solid fa-up-right-from-square ct-link-ext-icon"></i>
+              </a>
+
+              <!-- USDA -->
+              <a href="https://www.usda.gov" target="_blank" rel="noopener" class="ct-link-chip" data-category="usda" hidden>
+                <span class="ct-link-title">USDA Reportes</span>
+                <i class="fa-solid fa-up-right-from-square ct-link-ext-icon"></i>
+              </a>
+              <a href="https://www.usda.gov" target="_blank" rel="noopener" class="ct-link-chip" data-category="usda" hidden>
+                <span class="ct-link-title">USDA Publicaciones</span>
+                <i class="fa-solid fa-up-right-from-square ct-link-ext-icon"></i>
+              </a>
+              <a href="https://fas.usda.gov" target="_blank" rel="noopener" class="ct-link-chip" data-category="usda" hidden>
+                <span class="ct-link-title">USDA Exportaciones - Importaciones</span>
+                <i class="fa-solid fa-up-right-from-square ct-link-ext-icon"></i>
+              </a>
+
+              <!-- CÁMARAS Y CULTIVOS -->
+              <a href="https://una.org.mx" target="_blank" rel="noopener" class="ct-link-chip" data-category="camaras" hidden>
+                <span class="ct-link-title">Unión Nacional de Avicultores</span>
+                <i class="fa-solid fa-up-right-from-square ct-link-ext-icon"></i>
+              </a>
+              <a href="https://amhpac.org" target="_blank" rel="noopener" class="ct-link-chip" data-category="camaras" hidden>
+                <span class="ct-link-title">Horticultura Protegida (Tomateros)</span>
+                <i class="fa-solid fa-up-right-from-square ct-link-ext-icon"></i>
+              </a>
+              <a href="https://comecarne.org" target="_blank" rel="noopener" class="ct-link-chip" data-category="camaras" hidden>
+                <span class="ct-link-title">Consejo Mexicano de la Carne</span>
+                <i class="fa-solid fa-up-right-from-square ct-link-ext-icon"></i>
+              </a>
+              <a href="https://www.gob.mx/conadesuca" target="_blank" rel="noopener" class="ct-link-chip" data-category="camaras" hidden>
+                <span class="ct-link-title">CONADESUCA — Azúcar</span>
+                <i class="fa-solid fa-up-right-from-square ct-link-ext-icon"></i>
+              </a>
+              <a href="#" target="_blank" rel="noopener" class="ct-link-chip" data-category="camaras" hidden>
+                <span class="ct-link-title">Aguacate</span>
+                <i class="fa-solid fa-up-right-from-square ct-link-ext-icon"></i>
+              </a>
+            </div>
+
+            <div class="ct-empty-search" id="agroEmptySearch">
+              Sin coincidencias para tu búsqueda.
+            </div>
+          </div>
+        </div>
+
+        <!-- Derecha: Video 3 (agro3.mp4) -->
+        <div class="ct-transparent-video-wrap">
+          <video class="ct-transparent-video" autoplay loop muted playsinline>
+            <source src="agro3.mp4" type="video/mp4">
+          </video>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  (function() {
+    /* 1. Animación Scroll Reveal */
+    const reveals = document.querySelectorAll('.ct-reveal');
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('ct-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      reveals.forEach(el => obs.observe(el));
+    } else {
+      reveals.forEach(el => el.classList.add('ct-visible'));
+    }
+
+    /* 2. Cajones desplegables exclusivos (Formatos Inspección / Buró FIRA) */
+    const drawerBtns = document.querySelectorAll('.ct-drawer-toggle-card');
+    drawerBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-drawer');
+        const targetDrawer = document.getElementById(targetId);
+        const willOpen = !btn.classList.contains('is-open');
+
+        /* Cierra el otro cajón para mantener la pantalla limpia */
+        drawerBtns.forEach(otherBtn => {
+          otherBtn.classList.remove('is-open');
+          otherBtn.setAttribute('aria-expanded', 'false');
+          const otherDrawer = document.getElementById(otherBtn.getAttribute('data-drawer'));
+          if (otherDrawer) otherDrawer.classList.remove('is-open');
+        });
+
+        if (willOpen && targetDrawer) {
+          btn.classList.add('is-open');
+          btn.setAttribute('aria-expanded', 'true');
+          targetDrawer.classList.add('is-open');
+        }
+      });
+    });
+
+    /* 3. Filtro compacto de Ligas de Interés */
+    const tabBtns = document.querySelectorAll('.ct-tab-btn');
+    const linkChips = document.querySelectorAll('.ct-link-chip');
+    const searchInput = document.getElementById('agroSearchInput');
+    const emptyMsg = document.getElementById('agroEmptySearch');
+    let activeCategory = 'bbva-banca';
+
+    function applyFilter() {
+      const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+      let visibleCount = 0;
+
+      linkChips.forEach(chip => {
+        const cat = chip.getAttribute('data-category');
+        const text = chip.textContent.toLowerCase();
+        const shouldShow = query.length > 0 ? text.includes(query) : (cat === activeCategory);
+        chip.hidden = !shouldShow;
+        if (shouldShow) visibleCount++;
+      });
+
+      if (emptyMsg) {
+        emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+      }
+    }
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCategory = btn.getAttribute('data-filter');
+        if (searchInput) searchInput.value = '';
+        applyFilter();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilter);
+    }
+  })();
+</script>
+
+</body>
+</html>
